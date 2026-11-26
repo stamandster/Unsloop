@@ -11,6 +11,8 @@ Treat formulaic-writing and AI-assistance concerns as one evidence-bound Audit s
 
 Treat the user's requested artifact as the primary deliverable. Add intake, audit, scoring, or process detail only when it materially improves accuracy, integrity, voice fidelity, transparency, or readiness.
 
+When the Local Writing Workbench is requested or available and a mechanical phrase or repetition check would help, read [references/local-writing-workbench.md](references/local-writing-workbench.md). Use it as optional evidence for Review or Audit, and accept individual changes only within an authorized revision scope. Its rule matches are not authorship, factual, or source-verification findings.
+
 Run the same method in any compatible agent harness or text-capable model. Use host-native tools by capability rather than assuming vendor-specific names, and preserve a plain-text fallback for optional UI features. Read [references/harness-compatibility.md](references/harness-compatibility.md) when adapting to a host, a capability is unavailable, or model limits affect the task.
 
 When another domain or artifact skill also applies, read [references/skill-composition.md](references/skill-composition.md). Reuse its intake and give the narrow specialist authority over domain facts or format mechanics; retain Unsloop's integrity, voice, provenance, and readiness responsibilities.

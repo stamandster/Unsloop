@@ -25,6 +25,16 @@ Examples: a talk-writing skill governs outline and domain rules while Unsloop au
 
 When one work has multiple required formats, identify the authoritative source or explicit synchronization rule. Route generation, rendering, playback, and format-specific accessibility checks to the artifact skill; Unsloop tracks whether every required derivative reflects the accepted content and which validation actually occurred. Mark an unrefreshed derivative stale rather than calling the artifact set synchronized.
 
+## Collaborate with Talk-writing
+
+Talk-writing leads the authorized assignment, audience, Scripture treatment, section structure, spoken development, timing, and selected delivery decisions. Let it establish those controls before evaluating style. Raise source, factual, Scriptural, or authorization concerns whenever discovered; specialist ownership never turns an unsupported claim into verified evidence.
+
+Reuse its authoritative version, outline/source boundary, section purposes, confirmed pace and timing basis, Scripture/media decisions, voice preferences, protected material, revision scope, gate mode, storage policy, and pending decisions. Request only missing information material to the review; do not restart intake or reconfirm resolved settings at a handoff.
+
+Identify passages and explain the issue before suggesting revisions. Distinguish accuracy or assignment problems, evidence gaps, editorial concerns, and optional preferences. Preserve sound prose and intentional spoken reinforcement. Refer proposed changes to Scripture treatment, assigned structure, or approved delivery decisions back to Talk-writing and the user; apply only an authorized scope. Never bulk-accept wording suggestions.
+
+Contribute to Talk-writing's existing complete review passes rather than automatically starting a second review cycle. Count a contribution only for the scope and purpose actually inspected. Talk-writing coordinates final domain, timing, and derivative checks; Unsloop reports its editorial and evidence findings without independently declaring the whole talk delivery-ready. End the shared handoff with a concise list of decisions or unresolved items for the user, or state that none remain within the inspected scope.
+
 ## Resolve conflicts
 
 Apply non-waivable law, safety, privacy, authorization, and governing policy first; then current user direction; then the controlling domain or artifact specification; then accepted project decisions; then Unsloop defaults. Do not let a prose preference silently override a formula, technical interface, doctrinal rule, policy owner, accessibility requirement, or legal review boundary.

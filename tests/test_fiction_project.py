@@ -167,6 +167,19 @@ class FictionProjectTests(unittest.TestCase):
             self.assertIn("restore", payload)
             self.assertEqual(fiction_project.checkpoint_command(args), 2)
 
+    def test_checkpoint_name_cannot_leave_checkpoint_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "sample.md"
+            source.write_text("Sample\n", encoding="utf-8")
+            args = Args(
+                root=str(root), name="../elsewhere", reason="Review", parent=None,
+                include=["sample.md"], apply=True,
+            )
+            with self.assertRaisesRegex(ValueError, "checkpoint name"):
+                fiction_project.checkpoint_command(args)
+            self.assertFalse((root / "elsewhere").exists())
+
     def test_assemble_includes_only_accepted_units_and_refuses_overwrite(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -192,6 +205,33 @@ class FictionProjectTests(unittest.TestCase):
             self.assertIn("Keep me", output)
             self.assertNotIn("Do not include me", output)
             self.assertEqual(fiction_project.assemble_command(args), 2)
+
+    def test_series_assembly_requires_and_respects_book_scope(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.assertEqual(fiction_project.init_command(self.init_args(root, "series", book_slug="book-one")), 0)
+            books = root / "story" / "books"
+            for slug in ("book-one", "book-two"):
+                manuscript = root / "manuscript" / slug / "001-opening.md"
+                manuscript.parent.mkdir(parents=True, exist_ok=True)
+                manuscript.write_text(f"# {slug}\n", encoding="utf-8")
+                scenes = books / slug / "SCENES.md"
+                scenes.parent.mkdir(parents=True, exist_ok=True)
+                scenes.write_text(
+                    "| Scene ID | Manuscript path | State |\n"
+                    "|---|---|---|\n"
+                    f"| SCN-001 | `manuscript/{slug}/001-opening.md` | Accepted |\n",
+                    encoding="utf-8",
+                )
+            args = Args(root=str(root), output="assembled/book-one.md", apply=True, book_slug=None)
+            with self.assertRaisesRegex(ValueError, "requires --book-slug"):
+                fiction_project.assemble_command(args)
+            self.assertFalse((root / "assembled").exists())
+            args.book_slug = "book-one"
+            self.assertEqual(fiction_project.assemble_command(args), 0)
+            output = (root / "assembled" / "book-one.md").read_text(encoding="utf-8")
+            self.assertIn("# book-one", output)
+            self.assertNotIn("# book-two", output)
 
     def test_paths_cannot_escape_project_root(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

@@ -47,6 +47,8 @@ Current working files may be updated so existing tools, links, and manuscript le
 
 If the project uses Git, native document history, tracked changes, or another version system, use it as the response history only when it preserves each requested response batch, exposes the affected files and versions for review, and the user accepts that mapping. A repository commit or document autosave is not automatically equivalent to the selected policy.
 
+With Talk-writing, reuse the confirmed storage policy and mapping instead of asking again at each skill handoff. Its accepted Markdown/Word version pairs preserve approved milestones and remain required under either write policy. They are not automatically per-response history. Under Immutable versions, preserve the requested response batches as well, or use a user-accepted equivalent that actually covers every batch; under Overwrite current, retain accepted pairs and consequential-change checkpoints without adding response snapshots solely because Unsloop participates. Record each mechanism's purpose in the existing brief or handoff rather than creating competing version records.
+
 ## Overwrite current safely
 
 Under **Overwrite current**:

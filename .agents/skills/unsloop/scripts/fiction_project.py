@@ -40,6 +40,8 @@ BASE_PROFILES = {
     ),
 }
 SCENE_ID_RE = re.compile(r"\bSCN-[A-Za-z0-9_-]+\b")
+BOOK_SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+CHECKPOINT_NAME_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 
 
 def sha256(path: Path) -> str:
@@ -57,6 +59,18 @@ def safe_relative(root: Path, value: str) -> Path:
     except ValueError as exc:
         raise ValueError(f"path escapes project root: {value}") from exc
     return candidate
+
+
+def validate_book_slug(value: str) -> str:
+    if not BOOK_SLUG_RE.fullmatch(value):
+        raise argparse.ArgumentTypeError("book slug must use lowercase hyphen-case")
+    return value
+
+
+def validate_checkpoint_name(value: str) -> str:
+    if not CHECKPOINT_NAME_RE.fullmatch(value):
+        raise argparse.ArgumentTypeError("checkpoint name must be a single filename component")
+    return value
 
 
 def write_template(
@@ -93,7 +107,7 @@ def init_command(args: argparse.Namespace) -> int:
         slug = args.book_slug
         if not slug:
             raise ValueError("--book-slug is required for the series profile")
-        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+        if not BOOK_SLUG_RE.fullmatch(slug):
             raise ValueError("book slug must use lowercase hyphen-case")
         for name in ("SERIES.md", "STATUS.md", "CANON.md", "CHARACTERS.md", "CHARACTER-VOICES.md", "TIMELINE.md"):
             plan.append((name, root / "story" / name))
@@ -301,6 +315,8 @@ def check_command(args: argparse.Namespace) -> int:
 
 def checkpoint_command(args: argparse.Namespace) -> int:
     root = Path(args.root).resolve()
+    if not CHECKPOINT_NAME_RE.fullmatch(args.name):
+        raise ValueError("checkpoint name must be a single filename component")
     destination = safe_relative(root, f"checkpoints/{args.name}")
     if destination.exists():
         print(f"ERROR refusing to overwrite checkpoint: {destination}", file=sys.stderr)
@@ -341,11 +357,22 @@ def checkpoint_command(args: argparse.Namespace) -> int:
     return 0
 
 
-def accepted_units(root: Path) -> tuple[list[Path], list[str]]:
+def accepted_units(root: Path, book_slug: str | None = None) -> tuple[list[Path], list[str]]:
     story = root / "story"
-    candidates = [story / "SCENES.md"]
-    if (story / "books").exists():
-        candidates.extend(sorted((story / "books").glob("*/SCENES.md")))
+    books = story / "books"
+    if books.is_dir() or (story / "SERIES.md").is_file():
+        if not book_slug:
+            raise ValueError("series assembly requires --book-slug")
+        if not BOOK_SLUG_RE.fullmatch(book_slug):
+            raise ValueError("book slug must use lowercase hyphen-case")
+        scenes = books / book_slug / "SCENES.md"
+        if not scenes.is_file():
+            raise FileNotFoundError(f"missing scene ledger for book {book_slug}: {scenes}")
+        candidates = [scenes]
+    else:
+        if book_slug:
+            raise ValueError("--book-slug is only valid for a series project")
+        candidates = [story / "SCENES.md"]
     units: list[Path] = []
     errors: list[str] = []
     seen_paths: set[Path] = set()
@@ -375,7 +402,7 @@ def assemble_command(args: argparse.Namespace) -> int:
     if output.exists() or manifest_path.exists():
         print(f"ERROR refusing to overwrite assembly output or manifest: {output}", file=sys.stderr)
         return 2
-    units, errors = accepted_units(root)
+    units, errors = accepted_units(root, getattr(args, "book_slug", None))
     if not units:
         errors.append("no Accepted manuscript units found")
     if errors:
@@ -426,7 +453,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     checkpoint = subparsers.add_parser("checkpoint", help="preview or create a recoverable checkpoint")
     checkpoint.add_argument("--root", default=".")
-    checkpoint.add_argument("--name", required=True)
+    checkpoint.add_argument("--name", required=True, type=validate_checkpoint_name)
     checkpoint.add_argument("--reason", required=True)
     checkpoint.add_argument("--parent")
     checkpoint.add_argument("--include", action="append", required=True)
@@ -436,6 +463,7 @@ def build_parser() -> argparse.ArgumentParser:
     assemble = subparsers.add_parser("assemble", help="preview or assemble Accepted Markdown units")
     assemble.add_argument("--root", default=".")
     assemble.add_argument("--output", required=True)
+    assemble.add_argument("--book-slug", type=validate_book_slug, help="book to assemble from a series project")
     assemble.add_argument("--apply", action="store_true")
     assemble.set_defaults(func=assemble_command)
     return parser

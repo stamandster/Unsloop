@@ -18,6 +18,8 @@ Return:
 
 For a brief review, cap the concerns at the five most useful findings. For a standard or deep review, group repeated instances under one pattern rather than listing every occurrence.
 
+For talks developed with Talk-writing, locate each material finding by section and paragraph, line, or short excerpt. Give the finding category (accuracy/Scripture, assignment conflict, evidence gap, editorial concern, or optional preference), inspected evidence or governing requirement, listener effect, and smallest useful intervention before any replacement wording. State confidence and material source, timing, or protected-material effects; identify the decision owner when needed. Treat evidence status and editorial preference as separate judgments. Recommend keeping the passage as written when its function is already effective; do not invent findings or replacements to fill the report. End with a concise list of decisions or unresolved items for the user.
+
 ## Unsloop Audit
 
 Add:
@@ -91,6 +93,8 @@ Do not label a simple low-stakes artifact merely to add ceremony. Never use **Re
 For sustained projects, readiness applies to the stated artifact version and evidence boundary. A valid project ledger, JSON document, or assembly manifest does not by itself establish factual support, stakeholder approval, policy compliance, or publication readiness.
 
 For delivery work, an unresolved choice is material when it affects required content, duration, section order, media, accessibility, audience interaction, authoritative format, or a required derivative. Keep the artifact provisional until the choice is resolved or the user explicitly removes it from scope.
+
+When Talk-writing leads, use its Draft, Provisional, or Delivery-ready status for the overall talk. Report Unsloop's editorial and evidence conclusions separately, alongside source, timing, and derivative limits. Editorial acceptance does not establish delivery readiness; Talk-writing coordinates the required checks and approvals. Do not claim rehearsal, source verification, or rendered fidelity from prose inspection.
 
 ## Score display
 

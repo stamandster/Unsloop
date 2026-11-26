@@ -86,6 +86,8 @@ Do not treat seriousness, warmth, conviction, or emotional language as defects b
 
 ## Run the final pass
 
+For spoken work, judge retention as well as information: repetition can earn its place through recall, orientation, emphasis, or reinforcement of the central point. Explain why a repeated passage fails its intended listener function before proposing removal. A fragment, contraction, recurring term, or warm and humble expression is not a defect merely because a more polished alternative exists. Preserve sound prose and established preferences; recommend change only for an identifiable consequence.
+
 For each sentence, ask:
 
 - Can it be deleted without losing information?

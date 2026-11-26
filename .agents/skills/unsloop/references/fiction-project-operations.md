@@ -251,6 +251,9 @@ Reconcile ledger claims with accepted prose. Surface rather than silently resolv
 
 When executable access and Python are available, the bundled `scripts/fiction_project.py` may initialize approved templates, check state, create checkpoints, or assemble accepted Markdown units. Read its help before use.
 
+For a series project, pass `--book-slug` when assembling a book. The assembler uses only that book's scene ledger; it does not combine every book in the series.
+Checkpoint names must be single filename components so every checkpoint remains under `checkpoints/`.
+
 - Run mutation-capable commands in dry-run mode first.
 - Require the user's approved destination and profile before initialization.
 - Use `--apply` for creation or assembly.
