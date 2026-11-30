@@ -46,6 +46,7 @@ For fiction, invention is part of the disclosed form. Keep invented story materi
 - Mark uncertain facts or missing citations instead of smoothing over them.
 - Use optional material only when it earns its space; keep background material out of the artifact unless it becomes relevant.
 - Make examples clarify a claim, judgment, consequence, or next step rather than merely decorate the prose.
+- Develop material abstract claims using the tests in [human-voice-review.md](human-voice-review.md), and check section contributions through [section-flow.md](section-flow.md). During the final pass, inspect recurring rhetorical moves across the chapter or comparable unit; retain those that serve meaning or recall rather than imposing surface variety.
 - Introduce material evidence with enough need and orientation for the audience to understand why it appears, what to notice, what it supports, and what follows from it.
 - Apply style traits for a defined function rather than sprinkling surface markers. Keep intentional deviations visible and do not treat one locally plausible feature as proof of whole-work authenticity.
 

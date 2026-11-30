@@ -52,4 +52,6 @@ Never add a transition that changes a claim, chronology, condition, exception, v
 
 Check locally whether adjacent sections connect. Then check globally whether the sequence develops the artifact's argument, narrative promise, chronology, task, or reader outcome without omitted steps, circular movement, premature conclusions, or headings that conceal repetition.
 
+For argumentative or explanatory work, ask of each section: What does the reader understand here that the preceding sections did not establish? Identify its added distinction, reasoning, evidence, application, or deliberate reinforcement. When a section only restates an established point, cite the overlapping passages and explain the reader consequence before proposing a merge, cut, or further development. Do not treat useful recap, accessibility support, or intentional spoken reinforcement as redundant merely because it repeats an idea. In Review or Audit, keep proposed changes separate from the unchanged text unless revision is authorized.
+
 When only an excerpt or partial manuscript is available, report the inspected boundaries and treat broader flow as unresolved rather than inventing context.

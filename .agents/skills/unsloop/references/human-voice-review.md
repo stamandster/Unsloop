@@ -41,6 +41,8 @@ For spoken work, also inspect the chain of reasoning at paragraph scale. Ask whe
 
 Do not ban individual words. A familiar transition, technical term, abstract noun, or balanced structure may be exactly right in context.
 
+Across a chapter or comparable unit, inspect recurring rhetorical moves as well as repeated words: contrast constructions, clusters of reflective questions, parallel lists, and short verdicts. Identify exact passages and explain whether each recurrence adds a distinction, develops reasoning, or supports recall. Flag recurrence that merely restates an established point or makes the progression predictable. Do not impose quotas, ban a construction, or vary wording solely to disguise repetition. Preserve effective emphasis and intentional reinforcement.
+
 In fiction, distinguish weak repetition from deliberate motif, voice-specific recurrence, incantation, comic pattern, or thematic echo. Distinguish generic emotional labeling from controlled restraint or viewpoint-limited understanding. Do not flatten narrators and characters into a single polished voice merely to create surface consistency.
 
 For period-informed work, distinguish purposeful convention from ornamental archaism, anachronism, modern-reader adaptation, or unsupported authenticity. Do not penalize an approved modernization or intentional mixed influence merely because it departs from the historical corpus.
@@ -58,6 +60,8 @@ Ask whether a reader can identify what the writer thinks and why. Look for:
 - sentence variation that follows thought.
 
 Author-supplied observations, interpretations, open questions, and tentative perspectives can be legitimate forms of authorial presence. Do not delete them merely because they are not externally verified facts. When revision is authorized, preserve useful personal material with scope and evidence-status framing proportionate to the genre. Separate any embedded externally checkable claim for independent support, and never invent or intensify a first-person position on the author's behalf.
+
+For a material abstract claim, look for development through explanation, a mechanism, a concrete consequence, appropriate evidence, or a clearly hypothetical example. Flag a claim that remains general where the reader needs to understand how or why it applies. Not every claim needs an anecdote, and added detail must clarify the argument rather than decorate it.
 
 ## Test examples for function
 

@@ -51,6 +51,8 @@ Summarize the brief internally before writing. Show it to the user when the task
 
 For each material target trait, retain a simple basis: an explicit instruction or a recurring pattern across the authorized evidence. Drop a trait that rests on one incidental phrase unless the user confirms it.
 
+When a substantial project's voice remains uncertain, invite the user to identify existing passages they consider representative before requesting more samples. Treat selected passages as author-approved expression for this project, while distinguishing their approval from evidence of unaided authorship. Use them alongside explicit preferences to preserve warmth, directness, intentional repetition, and effective short sentences where supported. Do not turn every local construction into a rule, copy distinctive wording into unrelated passages, or store new samples or profiles without authorization.
+
 ## Keep style separate from content
 
 Use samples to learn how the user writes, not what to claim in a new piece.

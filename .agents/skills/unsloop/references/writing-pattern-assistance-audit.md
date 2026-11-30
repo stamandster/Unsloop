@@ -92,6 +92,10 @@ For assistance provenance, distinguish **Observed**, **Reported**, **Unverified*
 
 For each external detector report, record the tool, version, date, inspected input, vendor result, threshold or settings when available, and known missing context. Label it **External detector result**. Do not restate a vendor percentage as the probability that AI wrote the text, average detector output with Unsloop scores, or let the report override passage evidence and provenance.
 
+Before adopting a detector explanation as a writing finding, check the quoted passage against the claimed pattern. Distinguish reference-population statistics from measurements actually reported for this input; do not substitute one for the other. When feasible, cross-check reported totals and recompute a relevant measure using a stated method and inspected range. An arithmetic check using the vendor's counts is an internal consistency check, not independent validation of those counts. Record contradictions, missing methods, extraction problems, and unverified explanations explicitly; a plausible explanation still does not establish authorship. Treat estimates of other detectors' results as estimates, not independent detector runs.
+
+For manuscript implications, report only passage-supported editorial concerns and material worth preserving. If extending a proposed revision approach across a book would materially alter its voice or structure and no established authorization covers it, begin with a representative chapter diagnosis and bounded proposed changes for the author's decision. Do not silently turn a detector-report review into a manuscript rewrite or broaden an approved revision scope.
+
 ## Return the audit
 
 Use this order when the user requests a full assessment:

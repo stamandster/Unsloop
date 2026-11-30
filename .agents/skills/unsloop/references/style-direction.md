@@ -30,6 +30,8 @@ Current user directions and locked project decisions take precedence over an old
 
 ## Build the `StyleBrief`
 
+When the user calls a saved Writer Profile Thumprint (also spelled Thumbprint), use the `writer-profile-thumprints` companion skill if available. Read its index and the selected profile plus shared base; reuse the stable ID and version as the style basis. Apply it as a custom Style Direction, not as the user's evidenced voice or an individual journalist imitation. A task-local request such as “less snark” does not change the saved profile; persistent updates require a request to save or update it and follow the library's version/history controls. If the library is unavailable, ask for the profile text rather than claiming access or reconstructing a saved version from memory.
+
 Capture only fields that affect the work:
 
 - selected path and applicable manuscript or delivery scope;
